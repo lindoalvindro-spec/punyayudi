@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFF9D6" />
+  <title>Happy New Year Yudi Pandawa 🤍</title>
+
+  <!-- Open Graph / WhatsApp Preview Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Happy New Year Yudi Pandawa 🤍" />
+  <meta property="og:description" content="ada kejutan kecil buat kamu di tahun baru ini, Yudi 🤍" />
+  <meta name="description" content="Kejutan ucapan Tahun Baru spesial untuk orang tersayang." />
+
+  <!-- Rounded Warm Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Coquette Butter-Yellow Pattern Layer -->
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Crisp 60fps Canvas Floating Hearts, Sparkles & Pastel Starbursts -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Music Control (muncul setelah unlock, diposisikan rapi di kanan atas agar tak pernah terhalang) -->
+  <button
+    id="music-toggle"
+    class="music-btn hidden"
+    type="button"
+    aria-label="Putar atau jeda musik latar"
+    aria-pressed="false"
+    title="Musik Latar"
+  >
+    <span class="music-ring" aria-hidden="true"></span>
+    <svg class="icon-music-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+    </svg>
+    <svg class="icon-music-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"></path>
+      <circle cx="6" cy="18" r="3"></circle>
+      <circle cx="18" cy="16" r="3"></circle>
+      <line x1="3" y1="3" x2="21" y2="21"></line>
+    </svg>
+  </button>
+
+  <!-- Audio Element -->
+  <audio id="bgm-audio" preload="auto" playsinline></audio>
+
+  <!-- Main Stage -->
+  <main class="stage" id="app-stage">
+    <!-- ==================== SCREEN 1: LOCK / PASSCODE ==================== -->
+    <section class="screen active" data-screen="lock" aria-label="Masukkan password">
+      <div class="lock-card">
+        <header class="lock-header">
+          <h1 class="gold-heading lock-title">
+            <span id="lock-h1">hallo Yudi sayanggg!!</span>
+            <span id="lock-h2">ada kejutan nihh 🤍</span>
+          </h1>
+          <p class="subtitle" id="lock-sub">coba masukin passwordnya duluu hihiii</p>
+        </header>
+
+        <div class="mascot-wrap mascot-lock">
+          <img id="lock-gif" class="mascot-img" src="assets/gifs/01-group.webp" alt="Nailong" decoding="async" />
+        </div>
+
+        <!-- 6 Heart PIN Indicators -->
+        <div class="pin-dots" id="pin-dots" role="status" aria-live="polite" aria-label="Indikator password 6 digit">
+          <!-- Diisi oleh app.js -->
+        </div>
+
+        <!-- Error feedback message -->
+        <p class="pin-error" id="pin-error" aria-live="assertive"></p>
+
+        <!-- Numeric Keypad -->
+        <div class="keypad" role="group" aria-label="Tombol angka password">
+          <button type="button" class="key-btn" data-key="1">1</button>
+          <button type="button" class="key-btn" data-key="2">2</button>
+          <button type="button" class="key-btn" data-key="3">3</button>
+          <button type="button" class="key-btn" data-key="4">4</button>
+          <button type="button" class="key-btn" data-key="5">5</button>
+          <button type="button" class="key-btn" data-key="6">6</button>
+          <button type="button" class="key-btn" data-key="7">7</button>
+          <button type="button" class="key-btn" data-key="8">8</button>
+          <button type="button" class="key-btn" data-key="9">9</button>
+          <div class="key-spacer" aria-hidden="true"></div>
+          <button type="button" class="key-btn" data-key="0">0</button>
+          <button type="button" class="key-btn key-back" data-action="backspace" aria-label="Hapus satu angka" title="Hapus">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+              <line x1="18" y1="9" x2="12" y2="15"></line>
+              <line x1="12" y1="9" x2="18" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+
+        <p class="clue-text" id="lock-clue">clue: tanggal spesial kitaa 🤍</p>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: UNLOCK SUCCESS ==================== -->
+    <section class="screen" data-screen="unlock" aria-label="Password berhasil dibuka">
+      <div class="flow-content">
+        <div class="mascot-wrap mascot-medium">
+          <img id="unlock-gif" class="mascot-img mascot-anim-peek" src="assets/gifs/02-peek.webp" alt="Nailong mengintip" decoding="async" />
+        </div>
+        <h2 class="dark-heading">
+          <span id="unlock-h1">WAAAAA!!</span>
+          <span id="unlock-h2">berhasil dibukaaa 😭🤍</span>
+        </h2>
+        <p class="body-copy" id="unlock-sub">ternyata kamu masih inget passwordnya hihiii.</p>
+        <div class="btn-row">
+          <button type="button" class="pill-btn primary" data-next="question" id="unlock-btn">
+            <span class="btn-label">tap disinii sayang</span>
+            <span class="btn-icon">♡</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: TEASING QUESTION ==================== -->
+    <section class="screen" data-screen="question" aria-label="Pertanyaan tahun baru">
+      <div class="flow-content">
+        <div class="mascot-wrap mascot-medium">
+          <img id="question-gif" class="mascot-img" src="assets/gifs/03-pleading.webp" alt="Nailong memelas" decoding="async" />
+        </div>
+        <h2 class="dark-heading question-heading" id="question-h1">
+          sayanggg, udah siap masuk ke tahun yang baru bareng aku??
+        </h2>
+        <div class="btn-row dual-buttons">
+          <button type="button" class="pill-btn primary" data-next="excited" id="question-yes-btn">
+            OF COURSEEEE!!
+          </button>
+          <button type="button" class="pill-btn secondary" id="question-no-btn">
+            hmm pikir-pikir dulu
+          </button>
+        </div>
+        <p class="tease-note" id="tease-note" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: EXCITED TRANSITION ==================== -->
+    <section class="screen" data-screen="excited" aria-label="Siap-siap membuka pesan">
+      <div class="flow-content">
+        <div class="mascot-wrap mascot-wide">
+          <img id="excited-gif" class="mascot-img" src="assets/gifs/04-excited.webp" alt="Nailong gembira" decoding="async" />
+        </div>
+        <h2 class="dark-heading" id="excited-h1">YEAYYYY!!</h2>
+        <p class="body-copy" id="excited-body">
+          makasih udah mau buka kejutan kecil dari aku. sekarang siap-siap yaa, ada pesan spesial buat manusia favorit akuuu 🤍
+        </p>
+        <div class="btn-row">
+          <button type="button" class="pill-btn primary" data-next="greeting" id="excited-btn">
+            <span class="btn-label">GASSS BUKA!!</span>
+            <span class="btn-icon">♡</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: MAIN GREETING ==================== -->
+    <section class="screen" data-screen="greeting" aria-label="Happy New Year">
+      <div class="flow-content">
+        <div class="mascot-wrap mascot-medium">
+          <img id="greeting-gif" class="mascot-img" src="assets/gifs/05-giggle.webp" alt="Nailong terkikik" decoding="async" />
+        </div>
+        <h2 class="gold-heading display-heading" id="greeting-h1">HAPPY NEW YEAR 2027!!</h2>
+        <p class="body-copy" id="greeting-body">
+          new year, new memories, but still the same person i wanna spend my days with. YOUUU!!
+        </p>
+        <div class="btn-row">
+          <button type="button" class="pill-btn primary" data-next="letter" id="greeting-btn">
+            <span class="btn-label">next surprise</span>
+            <span class="btn-icon">🤍</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 6: LONG SCROLLABLE LETTER ==================== -->
+    <section class="screen" data-screen="letter" aria-label="Surat Tahun Baru">
+      <div class="letter-layout">
+        <h2 class="gold-heading letter-top-heading">
+          <span id="letter-h1">HAPPY NEW YEAR</span>
+          <span id="letter-h2">YUDI PANDAWA!!!</span>
+        </h2>
+
+        <div class="letter-card-shell">
+          <div class="letter-scroll" id="letter-scroll" tabindex="0">
+            <p class="letter-salutation" id="letter-salutation"></p>
+            <div class="letter-paragraphs" id="letter-paragraphs"></div>
+            <p class="letter-closing" id="letter-closing"></p>
+            <p class="letter-signature" id="letter-signature"></p>
+          </div>
+          <div class="scroll-hint" id="scroll-hint" aria-hidden="true">scroll ke bawah yaa ↓</div>
+        </div>
+
+        <div class="btn-row letter-cta">
+          <button type="button" class="pill-btn primary" data-next="cheers" id="letter-btn">
+            <span class="btn-label">next surprise</span>
+            <span class="btn-icon">🤍</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 7: CHEERS ==================== -->
+    <section class="screen" data-screen="cheers" aria-label="Cheers to 2027">
+      <div class="flow-content">
+        <div class="mascot-wrap mascot-medium">
+          <img id="cheers-gif" class="mascot-img" src="assets/gifs/06-hearts.webp" alt="Nailong penuh cinta" decoding="async" />
+        </div>
+        <h2 class="gold-heading display-heading">
+          <span id="cheers-h1">CHEERS TO</span>
+          <span id="cheers-h2">2027!!</span>
+        </h2>
+        <p class="body-copy" id="cheers-body1"></p>
+        <p class="body-copy cheers-second" id="cheers-body2"></p>
+        <div class="btn-row">
+          <button type="button" class="pill-btn primary" data-next="finale" id="cheers-btn">
+            <span class="btn-label">last one</span>
+            <span class="btn-icon">♡</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 8: FINALE & REPLAY ==================== -->
+    <section class="screen" data-screen="finale" aria-label="Penutup">
+      <div class="flow-content">
+        <div class="mascot-wrap mascot-medium">
+          <img id="finale-gif" class="mascot-img mascot-anim-blush" src="assets/gifs/07-blush.webp" alt="Nailong tersipu malu" decoding="async" />
+        </div>
+        <h2 class="gold-heading display-heading">
+          <span id="finale-h1">LET'S MAKE</span>
+          <span id="finale-h2">2027 UNFORGETTABLE!!</span>
+        </h2>
+        <p class="body-copy" id="finale-body"></p>
+        <p class="finale-closing" id="finale-closing">i love you, always. ♡</p>
+        <div class="btn-row">
+          <button type="button" class="pill-btn primary" id="replay-btn">
+            <span class="btn-label">replay</span>
+            <span class="btn-icon">♡</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

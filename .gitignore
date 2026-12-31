@@ -1,0 +1,9 @@
+# Reference video & local temp files (jangan ikut ke repo / deploy)
+*.mp4
+*.mov
+*.mkv
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+.vercel/
