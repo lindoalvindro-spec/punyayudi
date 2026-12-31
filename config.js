@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * KONFIGURASI WEBSITE UCAPAN NEW YEAR — KHUSUS YUDI PANDAWA
+ * KONFIGURASI WEBSITE UCAPAN NEW YEAR — KHUSUS BBY
  * ============================================================================
  * Cukup edit file ini untuk mengganti PIN, panggilan, isi surat, teks tiap
  * halaman, lagu latar, dan GIF tanpa mengubah kode utama.
@@ -8,7 +8,7 @@
 
 window.GREETING_CONFIG = {
   // Judul tab browser & preview share
-  pageTitle: "Happy New Year Yudi Pandawa 🤍",
+  pageTitle: "Happy New Year bby 🤍",
 
   // Password 6 digit untuk membuka kejutan
   passcode: "121227",
@@ -24,7 +24,7 @@ window.GREETING_CONFIG = {
   screens: {
     // 1. Layar Lock / Passcode Gate
     lock: {
-      headingLine1: "hallo Yudi sayanggg!!",
+      headingLine1: "hallo bby!!",
       headingLine2: "ada kejutan nihh 🤍",
       subtitle: "coba masukin passwordnya duluu hihiii",
       clue: "clue: tanggal spesial kitaa 🤍",
@@ -32,7 +32,7 @@ window.GREETING_CONFIG = {
       gifAlt: "Nailong ramai-ramai menari gembira",
       wrongMessages: [
         "ehh salah sayanggg, coba diinget lagi yaa 🙈",
-        "hmmm bukan itu deh Yudi, coba cek clue-nya lagii 🤍",
+        "hmmm bukan itu deh bby, coba cek clue-nya lagii 🤍",
         "masa lupa tanggal spesial kita sihh 😭 coba lagi!",
       ],
     },
@@ -50,7 +50,7 @@ window.GREETING_CONFIG = {
 
     // 3. Layar Pertanyaan Interaktif
     question: {
-      heading: "Yudi sayanggg, udah siap masuk ke tahun yang baru bareng aku??",
+      heading: "bby, udah siap masuk ke tahun yang baru bareng aku??",
       yesButtonText: "OF COURSEEEE!!",
       noButtonText: "hmm pikir-pikir dulu",
       gif: "assets/gifs/03-pleading.webp",
@@ -58,7 +58,7 @@ window.GREETING_CONFIG = {
       teaseResponses: [
         "LAHHH kok mikir-mikir 😭 ayoo dong sayang, masa nggak excited sama aku?!",
         "ihh masih mikir juga?! tombol kuning di sebelah kiri lebih lucuu tauu 🥺",
-        "gaboleh nolak yaa Yudi, pokoknya tahun baru harus bareng aku terusss 😤💛",
+        "gaboleh nolak yaa bby, pokoknya tahun baru harus bareng aku terusss 😤💛",
       ],
     },
 
@@ -75,7 +75,7 @@ window.GREETING_CONFIG = {
     // 5. Layar Ucapan Utama
     greeting: {
       heading: "HAPPY NEW YEAR 2027!!",
-      body: "new year, new memories, but still the same person i wanna spend my days with. YOUUU, Yudi!! 🤍",
+      body: "new year, new memories, but still the same person i wanna spend my days with. YOUUU, bby!! 🤍",
       buttonText: "next surprise",
       buttonIcon: "🤍",
       gif: "assets/gifs/05-giggle.webp",
@@ -85,8 +85,8 @@ window.GREETING_CONFIG = {
     // 6. Layar Surat Panjang (Scrollable)
     letter: {
       headingLine1: "HAPPY NEW YEAR",
-      headingLine2: "YUDI PANDAWA!!!",
-      salutation: "selamat tahun baru, Yudi Pandawa 🥳🤍",
+      headingLine2: "BBY!!!",
+      salutation: "selamat tahun baru, bby 🥳🤍",
       paragraphs: [
         "aku cuman mau bilang terima kasih untuk semua hal kecil dan besar yang sudah kamu usahakan buat kita, buat aku.",
         "untuk sabar mu yang sering kali lebih besar dari egoku, untuk kabar yang selalu kamu usahain meskipun capek atau sibuk, karena dari situ aku merasa ditemani dan diperjuangkan.",
@@ -105,7 +105,7 @@ window.GREETING_CONFIG = {
     cheers: {
       headingLine1: "CHEERS TO",
       headingLine2: "2027!!",
-      body1: "makasih ya Yudi udah jadi salah satu cerita paling indah di hidup aku. i'm so lucky to have youuu! 🥹",
+      body1: "makasih ya bby udah jadi salah satu cerita paling indah di hidup aku. i'm so lucky to have youuu! 🥹",
       body2: "more laughter, more hugs, more memories, and more us!!",
       buttonText: "last one",
       buttonIcon: "♡",
@@ -117,7 +117,7 @@ window.GREETING_CONFIG = {
     finale: {
       headingLine1: "LET'S MAKE",
       headingLine2: "2027 UNFORGETTABLE!!",
-      body: "tahun baru, cerita baru, tapi orang favorit aku tetap kamu, Yudi. see you in every beautiful moment, sayanggg!! 🤍",
+      body: "tahun baru, cerita baru, tapi orang favorit aku tetap kamu, bby. see you in every beautiful moment, sayanggg!! 🤍",
       closingLine: "i love you, always. ♡",
       buttonText: "replay",
       buttonIcon: "♡",
